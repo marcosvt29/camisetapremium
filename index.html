@@ -108,11 +108,12 @@
 
     .photos-grid img {
       width: 100%;
-      max-width: 260px;
+      max-width: 180px;
       border-radius: 15px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.5);
       border: 2px solid rgba(255,255,255,0.15);
       transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
     }
 
     .photos-grid img:hover {
@@ -152,13 +153,50 @@
       border-radius: 30px;
       box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
       letter-spacing: 0.5px;
-      transition: all 0.3s ease;
       cursor: default;
+      transition: all 0.3s ease;
     }
 
     .price-tag:hover {
       transform: scale(1.05);
       box-shadow: 0 0 20px rgba(0, 224, 255, 0.7);
+    }
+
+    .sizes {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .sizes h3 {
+      color: #00e0ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sizes p {
+      font-size: 1em;
+      letter-spacing: 3px;
+      color: #eaeaea;
+    }
+
+    .custom-button {
+      display: inline-block;
+      background: linear-gradient(90deg, #333, #555);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1em;
+      padding: 14px 35px;
+      border-radius: 30px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.1);
+      letter-spacing: 0.5px;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .custom-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(255,255,255,0.25);
     }
 
     footer {
@@ -177,6 +215,50 @@
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* === MODAL (ZOOM) === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0,255,255,0.4);
+      animation: zoomIn 0.4s ease;
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0.7); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    .close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: #fff;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: #00e0ff;
     }
 
     @media (max-width:600px) {
@@ -220,6 +302,7 @@
         <div class="photos-grid">
           <img src="camiseta1.jpg" alt="Modelo de camiseta premium 1">
           <img src="camiseta2.jpg" alt="Modelo de camiseta premium 2">
+          <img src="camiseta3.jpg" alt="Modelo de camiseta premium 3">
         </div>
       </div>
 
@@ -227,6 +310,12 @@
         <h2>Qualidade que você sente no corpo</h2>
         <p>Nossas camisetas são desenvolvidas para quem exige o máximo em conforto, estilo e durabilidade. Perfeitas para o treino, o dia a dia e qualquer desafio.</p>
         <div class="price-tag">💰 Apenas R$49,90</div>
+
+        <div class="sizes">
+          <h3>Tamanhos Disponíveis</h3>
+          <p>P &nbsp; / &nbsp; M &nbsp; / &nbsp; G &nbsp; / &nbsp; GG</p>
+          <div class="custom-button">🛠️ Sob Encomenda</div>
+        </div>
       </div>
     </section>
 
@@ -235,7 +324,14 @@
     </footer>
   </div>
 
+  <!-- Modal de Zoom -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
   <script>
+    // Animações de entrada
     const elements = document.querySelectorAll('.fade-in');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -243,6 +339,21 @@
       });
     }, { threshold: 0.2 });
     elements.forEach(el => observer.observe(el));
+
+    // Modal de Zoom
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".photos-grid img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeBtn.onclick = () => modal.style.display = "none";
+    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
   </script>
 
 </body>
