@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camisetas Premium - Corrida e Academia</title>
+  <meta name="description" content="Camisetas esportivas de poliamida premium — tecnologia Dry, conforto extremo, sem bolinha e sem desbotar.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body {
+      background: radial-gradient(circle at top, #0e1a2b 0%, #070b14 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 10px 60px;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(180deg, rgba(20,30,60,0.7) 0%, rgba(10,15,30,0.9) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.6), inset 0 0 15px rgba(0,255,255,0.05);
+      overflow: hidden;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 25px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 1.9em;
+      color: #00e0ff;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(0,255,255,0.4);
+    }
+
+    header p {
+      font-size: 1em;
+      color: #d8d8d8;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    section {
+      padding: 40px 25px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00e0ff;
+      font-size: 1.4em;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .benefit {
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.1) 100%);
+      border-left: 4px solid #00e0ff;
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: inset 0 0 10px rgba(0,255,255,0.05);
+    }
+
+    .benefit h3 {
+      color: #00e0ff;
+      margin-bottom: 6px;
+      font-size: 1.05em;
+    }
+
+    .benefit p {
+      color: #e6e6e6;
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    .photos-section {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .photos-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .photos-grid img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      border: 2px solid rgba(255,255,255,0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photos-grid img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,255,255,0.3);
+    }
+
+    .price-section {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.04) 100%);
+      border-radius: 20px;
+      padding: 50px 25px 60px;
+      margin-top: 40px;
+      box-shadow: inset 0 0 20px rgba(0,255,255,0.05);
+    }
+
+    .price-section h2 {
+      color: #00e0ff;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .price-section p {
+      color: #e8e8e8;
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #00e0ff, #0088ff);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 14px 30px;
+      border-radius: 30px;
+      box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .price-tag:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 224, 255, 0.7);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 0.85em;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width:600px) {
+      header h1 { font-size: 1.6em; }
+      .benefit p { font-size: 0.9em; }
+      .photos-grid img { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="fade-in">
+      <h1>Camisetas Premium para Corrida e Academia</h1>
+      <p>Feitas em poliamida de alta qualidade com tecnologia Dry. Conforto extremo, toque suave, não dá bolinha e não desbota — perfeitas para treinar e viver com estilo.</p>
+    </header>
+
+    <section class="fade-in">
+      <h2>🏃‍♂️ Por que escolher nossas camisetas</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <h3>💨 Tecnologia Dry</h3>
+          <p>Evapora o suor rapidamente, mantendo o corpo seco e confortável durante qualquer treino.</p>
+        </div>
+        <div class="benefit">
+          <h3>🧵 Poliamida Premium</h3>
+          <p>Malha macia, leve e durável — sem bolinhas, sem desbotar e com toque gelado.</p>
+        </div>
+        <div class="benefit">
+          <h3>⚡ Alta Performance</h3>
+          <p>Modelagem anatômica que se ajusta ao corpo, ideal para corridas, musculação e esportes.</p>
+        </div>
+        <div class="benefit">
+          <h3>🔥 Estilo e Resistência</h3>
+          <p>Design moderno com acabamento profissional — conforto e elegância no mesmo produto.</p>
+        </div>
+      </div>
+
+      <div class="photos-section fade-in">
+        <h2>👕 Modelos Premium</h2>
+        <div class="photos-grid">
+          <img src="camiseta1.jpg" alt="Modelo de camiseta premium 1">
+          <img src="camiseta2.jpg" alt="Modelo de camiseta premium 2">
+        </div>
+      </div>
+
+      <div class="price-section fade-in">
+        <h2>Qualidade que você sente no corpo</h2>
+        <p>Nossas camisetas são desenvolvidas para quem exige o máximo em conforto, estilo e durabilidade. Perfeitas para o treino, o dia a dia e qualquer desafio.</p>
+        <div class="price-tag">💰 Apenas R$49,90</div>
+      </div>
+    </section>
+
+    <footer class="fade-in">
+      © 2025 Active Premium Wear — Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    elements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
